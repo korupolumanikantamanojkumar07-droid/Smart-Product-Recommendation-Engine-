@@ -5,6 +5,7 @@ import { Heart, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import type { Product } from "../types";
 import { formatINR } from "../utils/currency";
+import { getCategoryPlaceholderDataUri } from "../utils/placeholder";
 
 interface Props {
   product: Product;
@@ -16,8 +17,10 @@ export const ProductCard: React.FC<Props> = ({ product, fromRecommendation = fal
   const [imgFailed, setImgFailed] = useState(false);
 
   const isWishlisted = wishlist.some((w) => w.product_id === product.product_id);
-  const fallbackImg = `/api/placeholder/${product.category.toLowerCase().replace(/\s+/g, "-")}.svg`;
-  const imgSrc = imgFailed ? fallbackImg : product.image_url;
+  const fallbackImg = getCategoryPlaceholderDataUri(product.category);
+  const imgSrc = imgFailed || !product.image_url || product.image_url.startsWith("/api/")
+    ? fallbackImg
+    : product.image_url;
 
   return (
     <motion.article

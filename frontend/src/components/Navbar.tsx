@@ -16,6 +16,7 @@ import {
 import { api } from "../api/client";
 import { useApp } from "../context/AppContext";
 import { formatINR } from "../utils/currency";
+import { getCategoryPlaceholderDataUri } from "../utils/placeholder";
 
 function useDebounce<T>(value: T, delay = 220): T {
   const [debounced, setDebounced] = useState(value);
@@ -159,7 +160,9 @@ export const Navbar: React.FC<Props> = ({ searchQuery, onSearchChange }) => {
               {(acData?.suggestions?.length ?? 0) > 0 ? (
                 <>
                   {acData!.suggestions.map((s) => {
-                    const imgSrc = s.image_url;
+                    const imgSrc = !s.image_url || s.image_url.startsWith("/api/")
+                      ? getCategoryPlaceholderDataUri(s.category)
+                      : s.image_url;
                     return (
                       <button
                         key={s.product_id}
