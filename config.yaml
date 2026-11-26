@@ -1,0 +1,206 @@
+project:
+  name: "Buy Smart — Multi-Category Recommendation Engine"
+  version: "3.0.0"
+  currency: "INR"
+  currency_symbol: "₹"
+  usd_to_inr_rate: 85.0
+
+dataset:
+  name: "MultiSource_Amazon2023_FreeEcommerceTwin2026_Shopify2026_Icecat_Flipkart_Myntra"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  eda_dir: "data/eda"
+  min_user_interactions: 5
+  min_item_interactions: 5
+  max_products_per_category: 1200
+  max_products_catalog: 15000
+  cold_start_holdout_users: 60
+  cold_start_holdout_items: 60
+  test_ratio: 0.2
+  extra_sources:
+    shopify_catalogue_rows: 1000
+    twin14m_products_url: "https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M/resolve/main/products.parquet"
+    twin14m_orders_url: "https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M/resolve/main/orders.parquet"
+    twin14m_order_items_url: "https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M/resolve/main/order_items.parquet"
+    twin14m_max_items: 1200
+    twin14m_max_interactions: 60000
+    icecat_files:
+      - "Laptops.ndjson"
+      - "Smartphones.ndjson"
+      - "Tablets.ndjson"
+      - "TVs.ndjson"
+      - "PCs-Workstations.ndjson"
+      - "Mobile_Phones.ndjson"
+      - "Mobile_Phone_Cases.ndjson"
+      - "TV_Mounts_and_Stands.ndjson"
+  indian_catalogs:
+    flipkart_url: "https://huggingface.co/datasets/jason1966/PromptCloudHQ_flipkart-products/resolve/main/flipkart_com-ecommerce_sample.csv"
+    myntra_url: "https://huggingface.co/datasets/gatech-scheller-ai-in-business/myntra-products/resolve/main/assignment_1_data.csv"
+    max_flipkart_items: 3500
+    max_myntra_items: 1000
+  categories:
+    - key: "Electronics"
+      label: "Electronics"
+      icon: "cpu"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Electronics.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Electronics.jsonl.gz"
+      max_reviews_mb: 16
+      max_meta_mb: 45
+    - key: "Cell_Phones_and_Accessories"
+      label: "Mobiles & Accessories"
+      icon: "smartphone"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Cell_Phones_and_Accessories.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Cell_Phones_and_Accessories.jsonl.gz"
+      max_reviews_mb: 15
+      max_meta_mb: 40
+    - key: "Clothing_Shoes_and_Jewelry"
+      label: "Fashion"
+      icon: "shirt"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Clothing_Shoes_and_Jewelry.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Clothing_Shoes_and_Jewelry.jsonl.gz"
+      max_reviews_mb: 16
+      max_meta_mb: 45
+    - key: "Home_and_Kitchen"
+      label: "Home & Kitchen"
+      icon: "home"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Home_and_Kitchen.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Home_and_Kitchen.jsonl.gz"
+      max_reviews_mb: 16
+      max_meta_mb: 45
+    - key: "Sports_and_Outdoors"
+      label: "Sports & Outdoors"
+      icon: "dumbbell"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Sports_and_Outdoors.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Sports_and_Outdoors.jsonl.gz"
+      max_reviews_mb: 15
+      max_meta_mb: 40
+    - key: "Video_Games"
+      label: "Video Games"
+      icon: "gamepad-2"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Video_Games.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz"
+      max_reviews_mb: 14
+      max_meta_mb: 40
+    - key: "Toys_and_Games"
+      label: "Toys & Games"
+      icon: "gift"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Toys_and_Games.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Toys_and_Games.jsonl.gz"
+      max_reviews_mb: 14
+      max_meta_mb: 40
+    - key: "Office_Products"
+      label: "Office & Computers"
+      icon: "laptop"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Office_Products.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Office_Products.jsonl.gz"
+      max_reviews_mb: 14
+      max_meta_mb: 40
+    - key: "Health_and_Household"
+      label: "Health & Household"
+      icon: "heart"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Health_and_Household.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Health_and_Household.jsonl.gz"
+      max_reviews_mb: 14
+      max_meta_mb: 40
+    - key: "Appliances"
+      label: "Appliances"
+      icon: "plug"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Appliances.jsonl.gz"
+      reviews_format: "jsonl"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Appliances.jsonl.gz"
+      max_reviews_mb: 15
+      max_meta_mb: 35
+    - key: "Musical_Instruments"
+      label: "Audio & Instruments"
+      icon: "music"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Musical_Instruments.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Musical_Instruments.jsonl.gz"
+      max_reviews_mb: 9
+      max_meta_mb: 35
+    - key: "Automotive"
+      label: "Automotive"
+      icon: "car"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/5core/rating_only/Automotive.csv.gz"
+      reviews_format: "csv"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Automotive.jsonl.gz"
+      max_reviews_mb: 14
+      max_meta_mb: 40
+    - key: "All_Beauty"
+      label: "Beauty & Care"
+      icon: "sparkles"
+      reviews_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz"
+      reviews_format: "jsonl"
+      meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_All_Beauty.jsonl.gz"
+      max_reviews_mb: 95
+      max_meta_mb: 40
+
+implicit_weights:
+  view: 1.0
+  search: 0.5
+  click: 1.5
+  wishlist: 2.0
+  add-to-cart: 3.0
+  remove-from-cart: -1.0
+  purchase: 5.0
+  rating_scale_max: 5.0
+
+models:
+  artifacts_dir: "models/artifacts"
+  default_k: 10
+  popularity:
+    recency_halflife_days: 180
+    rating_weight: 0.25
+  content_based:
+    max_tfidf_features: 6000
+    ngram_range: [1, 2]
+    text_weight: 0.70
+    category_weight: 0.15
+    brand_weight: 0.10
+    price_weight: 0.05
+    top_k_neighbors: 50
+  knn:
+    item_k: 40
+    user_k: 30
+    shrinkage: 10.0
+  als:
+    factors: 96
+    regularization: 0.05
+    iterations: 20
+    alpha: 15.0
+  hybrid:
+    alpha_als: 0.35
+    alpha_item_knn: 0.25
+    alpha_content: 0.30
+    alpha_popularity: 0.10
+  ncf:
+    embedding_dim: 32
+    hidden_dims: [64, 32]
+    learning_rate: 0.002
+    batch_size: 1024
+    epochs: 5
+    neg_samples: 4
+
+excel_logger:
+  excel_path: "data/logs/activity_log.xlsx"
+  sqlite_backup_path: "data/logs/activity_backup.db"
+  csv_backup_dir: "data/logs/csv_backup"
+  flush_interval_seconds: 1.0
+  flush_batch_size: 25
+  max_rows_before_rotate: 50000
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"

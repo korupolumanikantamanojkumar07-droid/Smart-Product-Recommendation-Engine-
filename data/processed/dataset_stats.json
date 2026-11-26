@@ -1,0 +1,42 @@
+{
+  "raw_review_rows": 9956719,
+  "missing_field_rows": 0,
+  "invalid_outlier_rows": 24,
+  "duplicate_rows_removed": 230192,
+  "cleaned_unique_interactions": 1036374,
+  "effective_min_user_interactions": 5,
+  "effective_min_item_interactions": 5,
+  "filtered_interactions": 280010,
+  "filtered_users": 36614,
+  "filtered_items": 8770,
+  "catalog_products": 14989,
+  "sources_breakdown": {
+    "amazon": 11132,
+    "flipkart": 1578,
+    "twin14m_2026": 1200,
+    "shopify_2026": 1000,
+    "icecat": 73,
+    "myntra": 6
+  },
+  "categories_breakdown": {
+    "Office & Computers": 1153,
+    "Mobiles & Accessories": 1153,
+    "Electronics": 1153,
+    "Sports & Outdoors": 1153,
+    "Home & Kitchen": 1153,
+    "Automotive": 1153,
+    "Toys & Games": 1153,
+    "Fashion": 1153,
+    "Beauty & Care": 1153,
+    "Health & Household": 1153,
+    "Appliances": 1153,
+    "Video Games": 1153,
+    "Audio & Instruments": 1153
+  },
+  "train_rows": 231042,
+  "test_rows": 46910,
+  "cold_start_users_rows": 454,
+  "cold_start_items_rows": 1553,
+  "cold_start_user_count": 60,
+  "cold_start_item_count": 60
+}

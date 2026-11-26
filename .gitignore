@@ -1,0 +1,22 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+logs/
+*.log
+
+# Large downloaded datasets & trained joblib bundles (reproducible via `make pipeline`)
+data/raw/
+data/processed/*.parquet
+models/artifacts/*.joblib
+
+# Local runtime user credentials & locks
+data/logs/*.db
+data/logs/*.lock
+data/logs/*.tmp.xlsx
+data/logs/*.corrupt.*.xlsx
+data/logs/registered_users.json
+data/logs/csv_backup/

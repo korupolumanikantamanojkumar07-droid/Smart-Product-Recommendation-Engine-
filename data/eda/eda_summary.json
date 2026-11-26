@@ -1,0 +1,36 @@
+{
+  "n_users": 36614,
+  "n_items": 8770,
+  "n_interactions": 280010,
+  "n_catalog_products": 14989,
+  "train_interactions": 231042,
+  "test_interactions": 46910,
+  "sparsity_pct": 99.9128,
+  "avg_interactions_per_user": 7.65,
+  "median_interactions_per_user": 6.0,
+  "avg_interactions_per_item": 31.93,
+  "median_interactions_per_item": 16.0,
+  "top_20_pct_items_share_pct": 62.03,
+  "avg_price": 3390.35,
+  "median_price": 1699.0,
+  "missing_raw_price_pct": 17.75,
+  "top_categories": {
+    "Office & Computers": 1153,
+    "Mobiles & Accessories": 1153,
+    "Electronics": 1153,
+    "Sports & Outdoors": 1153,
+    "Home & Kitchen": 1153,
+    "Automotive": 1153,
+    "Toys & Games": 1153,
+    "Fashion": 1153,
+    "Beauty & Care": 1153,
+    "Health & Household": 1153
+  },
+  "rating_distribution": {
+    "1.0": 13037,
+    "2.0": 9800,
+    "3.0": 20069,
+    "4.0": 42568,
+    "5.0": 194536
+  }
+}
