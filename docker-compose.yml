@@ -1,0 +1,11 @@
+services:
+  buysmart:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models/artifacts:/app/models/artifacts
+    environment:
+      - OPENBLAS_NUM_THREADS=1
+    restart: unless-stopped

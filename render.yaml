@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: buy-smart-recommender
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
